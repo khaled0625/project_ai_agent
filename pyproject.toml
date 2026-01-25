@@ -1,0 +1,11 @@
+[project]
+name = "project-ai-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "arcadepy>=1.10.0",
+    "google-adk>=1.23.0",
+    "litellm>=1.81.1",
+]
