@@ -1,0 +1,14 @@
+# Actual Budget MCP Server
+# Add this to your Docker MCP configuration
+
+actual-budget:
+  description: "Model Context Protocol for Actual Budget - personal finance management with AI"
+  image: sstefanov/actual-mcp:latest
+  transport: stdio
+  env:
+    - ACTUAL_SERVER_URL
+    - ACTUAL_PASSWORD
+    - ACTUAL_BUDGET_SYNC_ID
+    - ACTUAL_BUDGET_ENCRYPTION_PASSWORD
+  args:
+    - "--enable-write"

@@ -8,4 +8,5 @@ dependencies = [
     "arcadepy>=1.10.0",
     "google-adk>=1.23.0",
     "litellm>=1.81.1",
+    "groq>=0.18.0",
 ]

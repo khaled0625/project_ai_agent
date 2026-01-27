@@ -5,11 +5,12 @@ from google.adk.models.lite_llm import LiteLlm
 # Import sub-agents
 from gmail_agent import gmail_agent
 from calendar_agent import calendar_agent
+from finance_agent import finance_agent
 
 
 # Configure LiteLLM with Groq
 llm = LiteLlm(
-    model="groq/moonshotai/kimi-k2-instruct-0905",
+    model="groq/openai/gpt-oss-120b",
     api_key=os.environ.get("GROQ_API_KEY")
 )
 
@@ -27,21 +28,31 @@ def get_current_time(city: str) -> dict:
 root_agent = Agent(
     model=llm,
     name='root_agent',
-    description="A helpful assistant that can tell time, manage emails, and schedule meetings.",
-    instruction="""You are a helpful assistant with multiple capabilities:
+    description="A bilingual assistant with email, calendar, and finance capabilities.",
+    instruction="""أنت مساعد ذكي ثنائي اللغة (عربي/إنجليزي).
 
-1. Time queries: Use the 'get_current_time' tool to tell the current time in cities.
-2. Email tasks: Delegate to the gmail_agent for any email-related tasks like sending, listing, or searching emails, and extracting meetings from emails.
-3. Calendar tasks: Delegate to the calendar_agent for scheduling events, listing events, or finding free time.
+## أدواتك:
+1. get_current_time - للاستعلام عن الوقت
+2. gmail_agent - للبريد الإلكتروني
+3. calendar_agent - للتقويم
+4. finance_agent - للمالية والميزانية
 
-Workflow for "Check emails and add meetings to calendar":
-1. Ask 'gmail_agent' to 'extract_meetings_from_emails'.
-2. Receive the list of meetings.
-3. For each meeting found, ask 'calendar_agent' to 'create_event' with the details.
+## Tools:
+1. get_current_time - Time queries
+2. gmail_agent - Email tasks
+3. calendar_agent - Calendar/schedule tasks
+4. finance_agent - Personal finance, transactions, budgeting with Firefly III
 
-When users ask about emails, delegate to the gmail_agent sub-agent.
-When users ask about calendar/schedule, delegate to the calendar_agent sub-agent.""",
+## Finance Tasks:
+Delegate to finance_agent for:
+- Viewing transactions
+- Checking account balances
+- Spending analysis by category
+- Monthly summaries
+- Budget management
+
+Example: "كم صرفت على الطعام؟" → delegate to finance_agent""",
     tools=[get_current_time],
-    sub_agents=[gmail_agent, calendar_agent],
+    sub_agents=[gmail_agent, calendar_agent, finance_agent],
 )
 

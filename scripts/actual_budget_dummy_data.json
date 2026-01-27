@@ -1,0 +1,465 @@
+{
+    "budget_name": "My Personal Finance Demo",
+    "currency": "SAR",
+    "accounts": [
+        {
+            "name": "Checking Account",
+            "type": "checking",
+            "balance": 18750.0,
+            "offbudget": false
+        },
+        {
+            "name": "Savings Account",
+            "type": "savings",
+            "balance": 56250.0,
+            "offbudget": false
+        },
+        {
+            "name": "Credit Card",
+            "type": "credit",
+            "balance": -4500.0,
+            "offbudget": false
+        },
+        {
+            "name": "Cash Wallet",
+            "type": "checking",
+            "balance": 937.5,
+            "offbudget": false
+        }
+    ],
+    "categories": [
+        {
+            "group": "Monthly Bills",
+            "categories": [
+                {
+                    "name": "Rent/Mortgage",
+                    "budgeted": 5625.0
+                },
+                {
+                    "name": "Electricity",
+                    "budgeted": 450.0
+                },
+                {
+                    "name": "Water",
+                    "budgeted": 187.5
+                },
+                {
+                    "name": "Internet",
+                    "budgeted": 300.0
+                },
+                {
+                    "name": "Phone",
+                    "budgeted": 225.0
+                },
+                {
+                    "name": "Insurance",
+                    "budgeted": 750.0
+                }
+            ]
+        },
+        {
+            "group": "Daily Living",
+            "categories": [
+                {
+                    "name": "Groceries",
+                    "budgeted": 2250.0
+                },
+                {
+                    "name": "Dining Out",
+                    "budgeted": 1125.0
+                },
+                {
+                    "name": "Coffee Shops",
+                    "budgeted": 375.0
+                },
+                {
+                    "name": "Household Items",
+                    "budgeted": 562.5
+                }
+            ]
+        },
+        {
+            "group": "Transportation",
+            "categories": [
+                {
+                    "name": "Gas/Fuel",
+                    "budgeted": 750.0
+                },
+                {
+                    "name": "Car Maintenance",
+                    "budgeted": 375.0
+                },
+                {
+                    "name": "Public Transit",
+                    "budgeted": 300.0
+                },
+                {
+                    "name": "Parking",
+                    "budgeted": 187.5
+                }
+            ]
+        },
+        {
+            "group": "Entertainment",
+            "categories": [
+                {
+                    "name": "Streaming Services",
+                    "budgeted": 187.5
+                },
+                {
+                    "name": "Movies/Events",
+                    "budgeted": 375.0
+                },
+                {
+                    "name": "Hobbies",
+                    "budgeted": 562.5
+                },
+                {
+                    "name": "Books",
+                    "budgeted": 187.5
+                }
+            ]
+        },
+        {
+            "group": "Health & Fitness",
+            "categories": [
+                {
+                    "name": "Gym Membership",
+                    "budgeted": 225.0
+                },
+                {
+                    "name": "Medical/Pharmacy",
+                    "budgeted": 375.0
+                },
+                {
+                    "name": "Personal Care",
+                    "budgeted": 300.0
+                }
+            ]
+        },
+        {
+            "group": "Savings Goals",
+            "categories": [
+                {
+                    "name": "Emergency Fund",
+                    "budgeted": 1875.0
+                },
+                {
+                    "name": "Vacation Fund",
+                    "budgeted": 1125.0
+                },
+                {
+                    "name": "New Car Fund",
+                    "budgeted": 750.0
+                }
+            ]
+        },
+        {
+            "group": "Income",
+            "categories": [
+                {
+                    "name": "Salary",
+                    "budgeted": 0.0
+                },
+                {
+                    "name": "Freelance",
+                    "budgeted": 0.0
+                },
+                {
+                    "name": "Bonus",
+                    "budgeted": 0.0
+                },
+                {
+                    "name": "Interest",
+                    "budgeted": 0.0
+                }
+            ]
+        }
+    ],
+    "transactions": [
+        {
+            "date": "2026-01-01",
+            "account": "Checking Account",
+            "payee": "ABC Company",
+            "category": "Salary",
+            "amount": 18750.0,
+            "notes": "Monthly salary deposit"
+        },
+        {
+            "date": "2026-01-01",
+            "account": "Checking Account",
+            "payee": "Landlord Properties",
+            "category": "Rent/Mortgage",
+            "amount": -5625.0,
+            "notes": "January rent"
+        },
+        {
+            "date": "2026-01-03",
+            "account": "Checking Account",
+            "payee": "Electric Company",
+            "category": "Electricity",
+            "amount": -433.12,
+            "notes": "December electricity bill"
+        },
+        {
+            "date": "2026-01-03",
+            "account": "Checking Account",
+            "payee": "City Water Dept",
+            "category": "Water",
+            "amount": -180.94,
+            "notes": "Water bill"
+        },
+        {
+            "date": "2026-01-05",
+            "account": "Credit Card",
+            "payee": "Whole Foods Market",
+            "category": "Groceries",
+            "amount": -470.36,
+            "notes": "Weekly grocery shopping"
+        },
+        {
+            "date": "2026-01-05",
+            "account": "Cash Wallet",
+            "payee": "Local Coffee Shop",
+            "category": "Coffee Shops",
+            "amount": -20.62,
+            "notes": "Morning coffee"
+        },
+        {
+            "date": "2026-01-06",
+            "account": "Credit Card",
+            "payee": "Shell Gas Station",
+            "category": "Gas/Fuel",
+            "amount": -168.75,
+            "notes": "Fill up gas tank"
+        },
+        {
+            "date": "2026-01-07",
+            "account": "Checking Account",
+            "payee": "Netflix",
+            "category": "Streaming Services",
+            "amount": -59.96,
+            "notes": "Monthly subscription"
+        },
+        {
+            "date": "2026-01-07",
+            "account": "Checking Account",
+            "payee": "Spotify",
+            "category": "Streaming Services",
+            "amount": -41.21,
+            "notes": "Monthly subscription"
+        },
+        {
+            "date": "2026-01-08",
+            "account": "Credit Card",
+            "payee": "Restaurant Downtown",
+            "category": "Dining Out",
+            "amount": -256.88,
+            "notes": "Dinner with friends"
+        },
+        {
+            "date": "2026-01-09",
+            "account": "Checking Account",
+            "payee": "Internet Service Provider",
+            "category": "Internet",
+            "amount": -299.96,
+            "notes": "Monthly internet bill"
+        },
+        {
+            "date": "2026-01-10",
+            "account": "Credit Card",
+            "payee": "Target",
+            "category": "Household Items",
+            "amount": -327.45,
+            "notes": "Cleaning supplies and toiletries"
+        },
+        {
+            "date": "2026-01-11",
+            "account": "Cash Wallet",
+            "payee": "Local Coffee Shop",
+            "category": "Coffee Shops",
+            "amount": -23.44,
+            "notes": "Coffee and pastry"
+        },
+        {
+            "date": "2026-01-12",
+            "account": "Credit Card",
+            "payee": "Trader Joe's",
+            "category": "Groceries",
+            "amount": -370.35,
+            "notes": "Grocery shopping"
+        },
+        {
+            "date": "2026-01-13",
+            "account": "Checking Account",
+            "payee": "Fitness First Gym",
+            "category": "Gym Membership",
+            "amount": -224.96,
+            "notes": "Monthly gym membership"
+        },
+        {
+            "date": "2026-01-14",
+            "account": "Credit Card",
+            "payee": "Amazon",
+            "category": "Hobbies",
+            "amount": -172.46,
+            "notes": "Art supplies"
+        },
+        {
+            "date": "2026-01-15",
+            "account": "Checking Account",
+            "payee": "Mobile Phone Co",
+            "category": "Phone",
+            "amount": -206.25,
+            "notes": "Monthly phone bill"
+        },
+        {
+            "date": "2026-01-15",
+            "account": "Checking Account",
+            "payee": "Freelance Client",
+            "category": "Freelance",
+            "amount": 3000.0,
+            "notes": "Website design project"
+        },
+        {
+            "date": "2026-01-16",
+            "account": "Credit Card",
+            "payee": "Shell Gas Station",
+            "category": "Gas/Fuel",
+            "amount": -159.38,
+            "notes": "Gas refill"
+        },
+        {
+            "date": "2026-01-17",
+            "account": "Cash Wallet",
+            "payee": "Street Parking",
+            "category": "Parking",
+            "amount": -56.25,
+            "notes": "Downtown parking"
+        },
+        {
+            "date": "2026-01-18",
+            "account": "Credit Card",
+            "payee": "Italian Restaurant",
+            "category": "Dining Out",
+            "amount": -357.38,
+            "notes": "Date night dinner"
+        },
+        {
+            "date": "2026-01-19",
+            "account": "Credit Card",
+            "payee": "Whole Foods Market",
+            "category": "Groceries",
+            "amount": -533.18,
+            "notes": "Weekly groceries"
+        },
+        {
+            "date": "2026-01-20",
+            "account": "Checking Account",
+            "payee": "CVS Pharmacy",
+            "category": "Medical/Pharmacy",
+            "amount": -133.12,
+            "notes": "Prescription medication"
+        },
+        {
+            "date": "2026-01-21",
+            "account": "Credit Card",
+            "payee": "Movie Theater",
+            "category": "Movies/Events",
+            "amount": -120.0,
+            "notes": "Movie tickets for two"
+        },
+        {
+            "date": "2026-01-22",
+            "account": "Cash Wallet",
+            "payee": "Local Coffee Shop",
+            "category": "Coffee Shops",
+            "amount": -21.56,
+            "notes": "Morning latte"
+        },
+        {
+            "date": "2026-01-23",
+            "account": "Credit Card",
+            "payee": "Barnes & Noble",
+            "category": "Books",
+            "amount": -108.71,
+            "notes": "Two paperback books"
+        },
+        {
+            "date": "2026-01-24",
+            "account": "Credit Card",
+            "payee": "Auto Parts Store",
+            "category": "Car Maintenance",
+            "amount": -281.25,
+            "notes": "Oil change and filter"
+        },
+        {
+            "date": "2026-01-25",
+            "account": "Checking Account",
+            "payee": "Insurance Company",
+            "category": "Insurance",
+            "amount": -731.25,
+            "notes": "Monthly insurance premium"
+        },
+        {
+            "date": "2026-01-26",
+            "account": "Credit Card",
+            "payee": "Supermarket",
+            "category": "Groceries",
+            "amount": -335.44,
+            "notes": "Weekend grocery shopping"
+        },
+        {
+            "date": "2026-01-26",
+            "account": "Credit Card",
+            "payee": "Sushi Restaurant",
+            "category": "Dining Out",
+            "amount": -198.0,
+            "notes": "Lunch meeting"
+        },
+        {
+            "date": "2026-01-27",
+            "account": "Checking Account",
+            "payee": "Transfer to Savings",
+            "category": "Emergency Fund",
+            "amount": -1875.0,
+            "notes": "Monthly savings contribution"
+        },
+        {
+            "date": "2026-01-27",
+            "account": "Savings Account",
+            "payee": "Transfer from Checking",
+            "category": "Emergency Fund",
+            "amount": 1875.0,
+            "notes": "Monthly savings contribution"
+        }
+    ],
+    "payees": [
+        "ABC Company",
+        "Landlord Properties",
+        "Electric Company",
+        "City Water Dept",
+        "Whole Foods Market",
+        "Local Coffee Shop",
+        "Shell Gas Station",
+        "Netflix",
+        "Spotify",
+        "Restaurant Downtown",
+        "Internet Service Provider",
+        "Target",
+        "Trader Joe's",
+        "Fitness First Gym",
+        "Amazon",
+        "Mobile Phone Co",
+        "Freelance Client",
+        "Street Parking",
+        "Italian Restaurant",
+        "CVS Pharmacy",
+        "Movie Theater",
+        "Barnes & Noble",
+        "Auto Parts Store",
+        "Insurance Company",
+        "Supermarket",
+        "Sushi Restaurant"
+    ]
+}
