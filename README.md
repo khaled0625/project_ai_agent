@@ -1,4 +1,4 @@
-# 🤖 Personal AI Agent (مساعد ذكي شخصي)
+# 🤖 Personal AI Agent 
 
 A bilingual (Arabic/English) personal AI assistant built with Google ADK (Agent Development Kit) and multiple MCP integrations.
 
