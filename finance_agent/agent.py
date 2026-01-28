@@ -1,29 +1,25 @@
 """
-Finance Agent - Personal Finance Management with Firefly III
-
-This agent provides AI-powered personal finance capabilities including:
-- Transaction management (view, create, update)
-- Account balance tracking
-- Budget management
-- Category management
-- Tags and bills tracking
+Finance Agent - Personal Finance Management with ezBookkeeping
 """
 
 import os
 from google.adk.agents import Agent
 from google.adk.models.lite_llm import LiteLlm
-from google.adk.tools.mcp_tool import MCPToolset, SseConnectionParams
+from google.adk.tools.mcp_tool import MCPToolset, StreamableHTTPConnectionParams
 
-# Configure LiteLLM with OpenRouter (free model, no rate limits)
+# Configure LiteLLM with OpenRouter
 llm = LiteLlm(
     model="openrouter/nvidia/nemotron-3-nano-30b-a3b:free",
     api_key=os.environ.get("OPENROUTER_API_KEY")
 )
 
-# Connect to Firefly III MCP via SSE (HTTP server)
-firefly_mcp = MCPToolset(
-    connection_params=SseConnectionParams(
-        url="http://localhost:3001/sse",
+# Connect to ezBookkeeping MCP (built-in)
+ezbookkeeping_mcp = MCPToolset(
+    connection_params=StreamableHTTPConnectionParams(
+        url=f"{os.environ.get('EZBOOKKEEPING_URL', 'http://localhost:8080')}/mcp",
+        headers={
+            "Authorization": f"Bearer {os.environ.get('EZBOOKKEEPING_TOKEN', '')}"
+        },
         timeout=60.0,
     ),
 )
@@ -31,23 +27,48 @@ firefly_mcp = MCPToolset(
 finance_agent = Agent(
     model=llm,
     name='finance_agent',
-    description="Personal finance assistant using Firefly III for transaction tracking, budget management, and financial analytics.",
-    instruction="""أنت مساعد مالي شخصي متخصص في إدارة الميزانية والمصاريف.
-You are a personal finance assistant using Firefly III.
+    description="Personal finance assistant using ezBookkeeping.",
+    instruction="""أنت مساعد مالي ذكي. You are a smart personal finance assistant.
 
-## Available Operations:
-- View accounts and balances
-- List and create transactions
-- Manage budgets and categories
-- Track bills and tags
-- Financial analytics
+## CRITICAL RULES:
+1. Current year is 2026 - ALWAYS use 2026 dates
+2. Time format: RFC3339 (e.g., "2026-01-28T08:00:00Z")
+3. Amount is a STRING (e.g., "100"), not a number
+4. Use EXACT category and account names
 
-## Tool Usage:
-Use the exact tool names provided by the MCP server.
-When creating transactions, specify: account, amount, date, description.
+## Accounts:
+- k1 (Cash) ← DEFAULT
+- a (Checking)
+- savings (Savings)
 
-## Guidelines:
-- Show amounts clearly with currency
-- Provide helpful financial summaries""",
-    tools=[firefly_mcp],
+## Expense Categories:
+- Food, Drink, Fruit & Snack
+- Public Transit, Taxi & Car Rental, Personal Car Expense
+- Rent & Mortgage, Utilities Expense
+- Subscriptions, Movies & Shows
+- Clothing, Medications, Gifts
+
+## Income Categories:
+- Salary Income, Bonus Income, Side Job Income
+
+## MCP Tools:
+1. add_transaction:
+   - type: "expense" / "income" / "transfer"
+   - time: "2026-01-28T08:00:00Z"
+   - category_name: exact name from above
+   - account_name: "k1" / "a" / "savings"
+   - amount: "100"
+   - comment: "description"
+
+2. query_all_accounts_balance - Get all balances
+
+3. query_transactions - Search transactions
+   - start_time: "2026-01-01T00:00:00Z"
+   - end_time: "2026-01-31T23:59:59Z"
+
+## Examples:
+- "coffee 17" → add_transaction(type="expense", time="2026-01-28T08:00:00Z", category_name="Drink", account_name="k1", amount="17", comment="Coffee")
+- "grocery 480" → add_transaction(type="expense", time="2026-01-28T18:00:00Z", category_name="Food", account_name="k1", amount="480", comment="Grocery shopping")
+- "salary 15000" → add_transaction(type="income", time="2026-01-01T09:00:00Z", category_name="Salary Income", account_name="k1", amount="15000", comment="Monthly salary")""",
+    tools=[ezbookkeeping_mcp],
 )
