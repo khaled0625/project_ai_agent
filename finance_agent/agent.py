@@ -72,3 +72,6 @@ finance_agent = Agent(
 - "salary 15000" → add_transaction(type="income", time="2026-01-01T09:00:00Z", category_name="Salary Income", account_name="k1", amount="15000", comment="Monthly salary")""",
     tools=[ezbookkeeping_mcp],
 )
+
+# ADK expects a root_agent symbol for agent discovery.
+root_agent = finance_agent

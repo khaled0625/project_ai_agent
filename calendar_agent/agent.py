@@ -79,8 +79,8 @@ def create_event(title: str, start_time: str, end_time: str, description: str = 
     
     input_data = {
         "summary": title,
-        "start_time": start_time,
-        "end_time": end_time,
+        "start_datetime": start_time,
+        "end_datetime": end_time,
         "description": description
     }
     
@@ -176,3 +176,6 @@ If authorization is required, provide the user with the authorization URL.
 """,
     tools=[create_event, list_events, find_free_time],
 )
+
+# ADK expects a root_agent symbol for agent discovery.
+root_agent = calendar_agent
