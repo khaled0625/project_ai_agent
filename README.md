@@ -56,9 +56,34 @@ Before running the app, ensure you have:
 
 ## 🚀 Quick Start
 
-### 1. Clone and Install
+### Option 1: Docker (Recommended for Production)
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/khaled0625/project_ai_agent.git
+cd project_ai_agent
+
+# 2. Configure environment variables
+cp .env.example .env
+# Edit .env with your API keys (see .env.example for details)
+
+# 3. Build and run with Docker Compose
+docker-compose up --build
+
+# Access the web UI at http://localhost:5000
+```
+
+The Docker setup includes:
+- 🔧 Automated dependency installation (no version conflicts)
+- 🌐 Web UI on port 5000
+- 🔄 Hot reload for development
+- 💾 Volume mounts for code changes
+- ❤️ Health checks for reliability
+
+### Option 2: Local Development
+
+```bash
+# 1. Clone and Install
 git clone https://github.com/khaled0625/project_ai_agent.git
 cd project_ai_agent
 
@@ -66,7 +91,7 @@ cd project_ai_agent
 uv sync
 ```
 
-### 2. Configure Environment
+#### 2. Configure Environment
 
 ```bash
 # Copy example env file
@@ -76,7 +101,7 @@ cp .env.example .env
 nano .env
 ```
 
-### 3. Start ezBookkeeping (Finance Backend)
+#### 3. Start ezBookkeeping (Finance Backend)
 
 ```bash
 # Start ezBookkeeping with MCP enabled
@@ -91,23 +116,47 @@ docker run -d -p 8080:8080 --name ezbookkeeping \
 # 3. Add token to .env as EZBOOKKEEPING_TOKEN
 ```
 
-### 4. Start MCP Gateway (for Gmail/Calendar)
+#### 4. Run the Application
 
+**Web UI (Recommended):**
 ```bash
-# In a separate terminal
-docker mcp gateway run
+# Set environment variables (or use .env)
+export OPENROUTER_API_KEY=your_key_here
+export ARCADE_API_KEY=your_key_here
+export ARCADE_USER_ID=amnbb007@gmail.com
+
+# Start web server
+python web_ui/app.py
+
+# Access at http://localhost:5000
 ```
 
-### 5. Run the Agent
+**CLI Mode:**
+```bash
+# Start root agent
+python main.py
+```
+
+## 🐳 Docker Commands
 
 ```bash
-# Activate virtual environment
-source .venv/bin/activate
+# Build and run
+docker-compose up --build
 
-# Start the ADK web server
-adk web --port 9011
+# Run in background (detached)
+docker-compose up -d
 
-# Open http://localhost:9011 in your browser
+# View logs
+docker-compose logs -f
+
+# Stop containers
+docker-compose down
+
+# Rebuild after code changes
+docker-compose up --build --force-recreate
+
+# Shell into container
+docker-compose exec sadaia-ai-agents bash
 ```
 
 ## 📝 Environment Variables
@@ -121,7 +170,12 @@ OPENROUTER_API_KEY=sk-or-v1-your_openrouter_key
 
 # Arcade.dev (Gmail & Calendar)
 ARCADE_API_KEY=arc_your_arcade_key
-ARCADE_USER_ID=your-email@gmail.com
+ARCADE_USER_ID=amnbb007@gmail.com
+USER_EMAIL=amnbb007@gmail.com
+
+# AWS Receipt OCR
+AWS_RECEIPT_API_URL=https://your-api-gateway.amazonaws.com/prod/parse
+AWS_RECEIPT_API_KEY=your_aws_api_key
 
 # ezBookkeeping (Finance)
 EZBOOKKEEPING_URL=http://localhost:8080

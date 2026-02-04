@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  sadaia-ai-agents:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sadaia_ai_agents
+    ports:
+      - "5000:5000"
+    environment:
+      # OpenRouter LLM API
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      
+      # Arcade AI OAuth & Tools
+      - ARCADE_API_KEY=${ARCADE_API_KEY}
+      - ARCADE_USER_ID=${ARCADE_USER_ID:-amnbb007@gmail.com}
+      - USER_EMAIL=${USER_EMAIL:-amnbb007@gmail.com}
+      
+      # AWS Receipt OCR API
+      - AWS_RECEIPT_API_URL=${AWS_RECEIPT_API_URL}
+      - AWS_RECEIPT_API_KEY=${AWS_RECEIPT_API_KEY}
+      
+      # ezBookkeeping MCP
+      - EZBOOKKEEPING_URL=${EZBOOKKEEPING_URL:-http://localhost:8080}
+      - EZBOOKKEEPING_TOKEN=${EZBOOKKEEPING_TOKEN}
+      
+      # Groq LLM (optional)
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      
+      # Flask settings
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    
+    volumes:
+      # Mount source code for development (hot reload)
+      - ./finance_agent:/app/finance_agent
+      - ./gmail_agent:/app/gmail_agent
+      - ./calendar_agent:/app/calendar_agent
+      - ./temp_agent:/app/temp_agent
+      - ./root_agent:/app/root_agent
+      - ./web_ui:/app/web_ui
+    
+    networks:
+      - sadaia-network
+    
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/agents"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  sadaia-network:
+    driver: bridge
