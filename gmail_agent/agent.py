@@ -24,7 +24,24 @@ def get_arcade_client() -> Arcade:
 
 def get_user_id() -> str:
     """Get the user ID for Arcade (typically the user's email)."""
-    return os.environ.get("ARCADE_USER_ID", "user@example.com")
+    # First check environment variable
+    user_id = os.environ.get("ARCADE_USER_ID")
+    if user_id:
+        return user_id
+    
+    # Fallback to commonly used emails - try to detect from environment
+    possible_emails = [
+        os.environ.get("USER_EMAIL"),
+        os.environ.get("GMAIL_ADDRESS"),
+        "amnbb007@gmail.com",  # Your verified Arcade email
+        "user@example.com"
+    ]
+    
+    for email in possible_emails:
+        if email:
+            return email
+    
+    return "user@example.com"
 
 
 def authorize_and_run_tool(tool_name: str, input_data: dict, user_id: str) -> dict:
@@ -249,3 +266,6 @@ Search query examples:
 """,
     tools=[send_email, list_emails, search_emails, extract_meetings_from_emails],
 )
+
+# ADK expects a root_agent symbol for agent discovery.
+root_agent = gmail_agent

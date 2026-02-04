@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadaia AI Agents - Capstone Project</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6366f1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--dark);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .agents-section {
+            flex: 1;
+            margin-bottom: 16px;
+        }
+
+        .agents-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6b7280;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .agent-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: default;
+        }
+
+        .agent-card.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            transform: translateX(5px);
+        }
+
+        .agent-icon { font-size: 20px; }
+        .agent-info { flex: 1; }
+        .agent-name { font-weight: 600; font-size: 13px; }
+        .agent-status { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
+        /* Main Chat Area */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .chat-header-subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 5px;
+        }
+
+        .header-info { text-align: right; }
+
+        .online-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: #f9fafb;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .chat-area {
+            background: #f9fafb;
+        }
+
+        .flow-area {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .flow-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .flow-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #374151;
+        }
+
+        .flow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #6366f1;
+            box-shadow: 0 0 6px rgba(99, 102, 241, 0.6);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user { justify-content: flex-end; }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            word-wrap: break-word;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.agent .message-content {
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .message-agent-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 5px;
+            margin-left: 5px;
+        }
+
+        .typing {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .typing span {
+            width: 8px;
+            height: 8px;
+            background: #9ca3af;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .input-area {
+            padding: 20px 30px;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-wrapper { flex: 1; display: flex; gap: 10px; }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: none;
+            max-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .send-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:active { transform: translateY(0); }
+        .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        .empty-icon { font-size: 60px; margin-bottom: 20px; opacity: 0.5; }
+        .empty-text { font-size: 16px; margin-bottom: 10px; }
+        .empty-subtext { font-size: 13px; color: #d1d5db; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Sadaia AI Agents</div>
+                <div class="sidebar-subtitle">Capstone Project 2026</div>
+            </div>
+
+            <div class="agents-section" id="agentsList">
+                <div class="agents-label">Active Agents</div>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <div>
+                    <div class="chat-header-title" id="currentAgentName">Finance Agent</div>
+                    <div class="chat-header-subtitle" id="currentAgentDesc">Manage finances and parse receipts</div>
+                </div>
+                <div class="header-info">
+                    <div><span class="online-indicator"></span>Online</div>
+                </div>
+            </div>
+
+            <div class="messages">
+                <div class="chat-area" id="messagesList">
+                    <div class="empty-state">
+                        <div class="empty-icon">💬</div>
+                        <div class="empty-text">Start a conversation</div>
+                        <div class="empty-subtext">Agents will be selected automatically</div>
+                    </div>
+                </div>
+
+                <div class="flow-area">
+                    <div class="flow-title">Agent Communication Flow</div>
+                    <div id="flowList">
+                        <div class="flow-item"><span class="flow-dot"></span>Finance → AWS Connector (Receipt OCR)</div>
+                        <div class="flow-item"><span class="flow-dot"></span>AWS Connector → Finance (Merchant & Total)</div>
+                        <div class="flow-item"><span class="flow-dot"></span>Finance → Calendar (Create Event)</div>
+                        <div class="flow-item"><span class="flow-dot"></span>Finance → Gmail (Send Notification)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <input
+                        type="text"
+                        class="message-input"
+                        id="messageInput"
+                        placeholder="Type your message here..."
+                        onkeypress="handleKeyPress(event)"
+                    >
+                </div>
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAgent = 'finance_agent';
+        let isLoading = false;
+        const agentsList = {};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAgents();
+            loadFlow();
+        });
+
+        async function loadAgents() {
+            try {
+                const response = await fetch('/api/agents');
+                const agents = await response.json();
+
+                Object.entries(agents).forEach(([key, agent]) => {
+                    agentsList[key] = agent;
+
+                    const card = document.createElement('div');
+                    card.className = `agent-card ${key === 'finance_agent' ? 'active' : ''}`;
+                    card.id = `agent-${key}`;
+                    card.innerHTML = `
+                        <span class="agent-icon">${agent.icon}</span>
+                        <div class="agent-info">
+                            <div class="agent-name">${agent.name}</div>
+                            <div class="agent-status">${key === 'finance_agent' ? 'Active' : 'Ready'}</div>
+                        </div>
+                    `;
+
+                    document.getElementById('agentsList').appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading agents:', error);
+            }
+        }
+
+        async function loadFlow() {
+            try {
+                const response = await fetch('/api/visual-flow');
+                const data = await response.json();
+
+                const flowList = document.getElementById('flowList');
+                flowList.innerHTML = '';
+
+                data.flow.forEach(step => {
+                    const item = document.createElement('div');
+                    item.className = 'flow-item';
+                    item.innerHTML = `<span class="flow-dot"></span>${formatAgent(step.from)} → ${formatAgent(step.to)} (${step.label})`;
+                    flowList.appendChild(item);
+                });
+            } catch (error) {
+                console.error('Error loading flow:', error);
+            }
+        }
+
+        function formatAgent(agentKey) {
+            return agentsList[agentKey]?.name || agentKey;
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+
+            if (!message || isLoading) return;
+
+            isLoading = true;
+            document.getElementById('sendBtn').disabled = true;
+
+            addMessage(message, 'user');
+            input.value = '';
+            input.focus();
+
+            showTypingIndicator();
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+                removeTypingIndicator();
+
+                if (data.status === 'success') {
+                    setActiveAgent(data.current_agent);
+                    addMessage(data.response.message, 'agent');
+                } else {
+                    addMessage('Error: ' + data.message, 'agent');
+                }
+            } catch (error) {
+                removeTypingIndicator();
+                addMessage('Connection error: ' + error.message, 'agent');
+            } finally {
+                isLoading = false;
+                document.getElementById('sendBtn').disabled = false;
+            }
+        }
+
+        function setActiveAgent(agentKey) {
+            currentAgent = agentKey;
+            document.querySelectorAll('.agent-card').forEach(card => {
+                card.classList.remove('active');
+                const status = card.querySelector('.agent-status');
+                if (status) status.textContent = 'Ready';
+            });
+
+            const active = document.getElementById(`agent-${agentKey}`);
+            if (active) {
+                active.classList.add('active');
+                const status = active.querySelector('.agent-status');
+                if (status) status.textContent = 'Active';
+            }
+
+            const agentInfo = agentsList[agentKey];
+            if (agentInfo) {
+                document.getElementById('currentAgentName').textContent = agentInfo.name;
+                document.getElementById('currentAgentDesc').textContent = agentInfo.description;
+            }
+        }
+
+        function addMessage(content, role) {
+            const messagesList = document.getElementById('messagesList');
+            const emptyState = messagesList.querySelector('.empty-state');
+            if (emptyState) emptyState.remove();
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+
+            if (role === 'agent') {
+                const agentInfo = agentsList[currentAgent] || { name: 'Agent', icon: '🤖' };
+                messageDiv.innerHTML = `
+                    <div>
+                        <div class="message-agent-name">${agentInfo.name} ${agentInfo.icon}</div>
+                        <div class="message-content">${escapeHtml(content)}</div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-content">${escapeHtml(content)}</div>
+                `;
+            }
+
+            messagesList.appendChild(messageDiv);
+            messagesList.scrollTop = messagesList.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesList = document.getElementById('messagesList');
+            const typing = document.createElement('div');
+            typing.className = 'message agent';
+            typing.id = 'typingIndicator';
+            const agentInfo = agentsList[currentAgent] || { name: 'Agent', icon: '🤖' };
+            typing.innerHTML = `
+                <div>
+                    <div class="message-agent-name">${agentInfo.name} ${agentInfo.icon}</div>
+                    <div class="message-content">
+                        <div class="typing">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            messagesList.appendChild(typing);
+            messagesList.scrollTop = messagesList.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>
